@@ -1,4 +1,5 @@
 import {
+    Heart,
     KanbanSquare,
     Key,
     Mail,
@@ -78,8 +79,8 @@ export default function Home() {
     ];
 
     return (
-        <main className="w-full h-full space-y-5 bg-background-secondary pb-26">
-            <header className="flex justify-between border-b-3 border-b-border-clr p-3">
+        <main className="w-full h-full flex flex-col items-center gap-5 bg-background-secondary pb-26">
+            <header className="flex max-w-350 w-full justify-between border-b-3 border-b-border-clr p-3">
                 <Image
                     src={"/Logo_Full_Light.svg"}
                     alt="app-logo"
@@ -119,9 +120,9 @@ export default function Home() {
                             what&apos;s next, and everyone can watch it move
                             across the roadmap.
                         </p>
-                        <button className="h-12.5 w-50 bg-accent-clr rounded-full text-white">
+                        <Link href={'/sign-in'} className="h-12.5 w-50 bg-accent-clr rounded-full text-white flex items-center justify-center">
                             Start here
-                        </button>
+                        </Link>
                     </div>
                     <div className="w-full lg:w-150 aspect-15/8  relative shadow-lg shadow-accent-clr self-center">
                         <Image
@@ -267,6 +268,53 @@ export default function Home() {
                     </Link>
                 </section>
             </div>
+
+            <footer className="space-y-10 max-w-350 w-full p-5 bg-accent">
+                <div className="flex justify-between w-full">
+                    <div className="space-y-3">
+                        <p className="text-[14px] max-w-[450px]">
+                            Mercurio is a free feedback management platform, built as a
+                            personal portofolio project.
+                        </p>
+                        <p className="text-[14px] max-w-[450px]">
+                            Join or make organization, discuss an idea, integration or bug report and push it to the roadmap. You can invite a member and asign their role 
+                        </p>
+                    </div>
+
+                    <div>
+                        <h1 className="font-semibold text-[18px]">More about me</h1>
+                        <div className="flex gap-2 items-center">
+                            <p className="text-18 font-semibold">Email:</p>
+                            <a href="mailto:muslikhulimam878@gmail.com" className="text-blue-500 hover:underline">
+                                muslikhulimam878@gmail.com
+                            </a>
+                        </div>
+                        <div className="flex gap-2 items-center">
+                            <p className="text-18 font-semibold">Github:</p>
+                            <Link href={"https://github.com/Zer0-Gravity"} target="_blank" rel="noopener noreferrer" className="text-blue-500 hover:underline">
+                                My github profile
+                            </Link>
+                        </div>
+                    </div>
+                </div>
+
+                <div className="space-y-2">
+
+                    <div className="h-0.5 bg-primary rounded-full w-full" />
+                    <div className="flex justify-between">
+                        <p className="text-[14px]">
+                            &copy; 2026 Votify App.
+                        </p>
+                        <p className="flex text-[14px] gap-2 items-center">
+                            Made with{" "}
+                            <span>
+                                <Heart size={16} className="fill-foreground text-foreground" />
+                            </span>{" "}
+                            by Ahmad Muslikhul Imam
+                        </p>
+                    </div>
+                </div>
+            </footer>
         </main>
     );
 }
